@@ -1,4 +1,4 @@
-from src.models import Apartment, Bill, Parameters, Tenant, TenantSettlement, Transfer, ApartmentSettlement
+from src.models import Apartment, Bill, BlacklistEntry, Parameters, Tenant, TenantSettlement, Transfer, ApartmentSettlement, normalize_name
 from typing import List, Tuple
 
 class Manager:
@@ -9,7 +9,8 @@ class Manager:
         self.tenants = {}
         self.transfers = []
         self.bills = []
-       
+        self.blacklist: List[BlacklistEntry] = []
+
         self.load_data()
 
     def load_data(self):
@@ -17,6 +18,7 @@ class Manager:
         self.tenants = Tenant.from_json_file(self.parameters.tenants_json_path)
         self.transfers = Transfer.from_json_file(self.parameters.transfers_json_path)
         self.bills = Bill.from_json_file(self.parameters.bills_json_path)
+        self.blacklist = BlacklistEntry.from_json_file(self.parameters.blacklist_json_path)
 
     def check_tenants_apartment_keys(self) -> bool:
         for tenant in self.tenants.values():
@@ -119,3 +121,28 @@ class Manager:
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
         return any([bill for bill in self.bills if bill.apartment == apartment_key and bill.settlement_year == year and bill.settlement_month == month])
+
+    def is_blacklisted(self, name: str) -> bool:
+        """Czy osoba jest na czarnej liście (bez wielkości liter i spacji na brzegach)."""
+        return self.get_blacklist_reason(name) is not None
+
+    def get_blacklist_reason(self, name: str) -> str | None:
+        """Powód wpisu na czarną listę albo None, gdy osoby nie ma na liście.
+
+        Jeśli osoba występuje na liście kilka razy, zwracany jest powód
+        z pierwszego wpisu.
+        """
+        normalized = normalize_name(name)
+        for entry in self.blacklist:
+            if normalize_name(entry.name) == normalized:
+                return entry.reason
+        return None
+
+    def find_blacklisted_tenants(self) -> List[str]:
+        """Klucze najemców z self.tenants, którzy są na czarnej liście (w kolejności self.tenants).
+
+        Każdy najemca pojawia się w wyniku co najwyżej raz, nawet jeśli
+        jest na liście wielokrotnie.
+        """
+        blacklisted_names = {normalize_name(entry.name) for entry in self.blacklist}
+        return [key for key, tenant in self.tenants.items() if normalize_name(tenant.name) in blacklisted_names]
