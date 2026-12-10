@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from typing import Dict, List
 
 import json
+import os
 
 
 class Parameters(BaseModel):
@@ -85,6 +86,15 @@ class Bill(BaseModel):
         return [Bill(**bill) for bill in data]
 
 
+def normalize_name(name: str) -> str:
+    """Postać imienia i nazwiska używana przy porównaniach z czarną listą.
+
+    Usuwa białe znaki z początku i końca oraz ignoruje wielkość liter,
+    więc "  jan KOWALSKI " i "Jan Kowalski" dają ten sam wynik.
+    """
+    return name.strip().casefold()
+
+
 class BlacklistEntry(BaseModel):
     """Wpis na czarnej liście najemców: imię i nazwisko osoby oraz powód."""
     name: str
@@ -92,7 +102,12 @@ class BlacklistEntry(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List['BlacklistEntry']:
-        """Wczytuje czarną listę z pliku JSON (lista obiektów {"name", "reason"})."""
+        """Wczytuje czarną listę z pliku JSON (lista obiektów {"name", "reason"}).
+
+        Czarna lista jest opcjonalna: jeśli plik nie istnieje, zwraca pustą listę.
+        """
+        if not os.path.isfile(file_path):
+            return []
         with open(file_path, 'r', encoding='utf-8') as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of blacklist entries"
