@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\wikto\Desktop\LAB_10_12\ni-rent-lesson-7\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\wikto\Desktop\LAB_10_12\ni-rent-lesson-7
+collecting ... collected 34 items
+
+tests/test_blacklist.py::test_default_blacklist_smoke PASSED             [  2%]
+tests/test_blacklist.py::test_blacklist_entry_from_json_file PASSED      [  5%]
+tests/test_blacklist.py::test_manager_loads_blacklist PASSED             [  8%]
+tests/test_blacklist.py::test_person_on_blacklist PASSED                 [ 11%]
+tests/test_blacklist.py::test_person_not_on_blacklist PASSED             [ 14%]
+tests/test_blacklist.py::test_blacklist_ignores_case_and_surrounding_whitespace PASSED [ 17%]
+tests/test_blacklist.py::test_blacklist_reason PASSED                    [ 20%]
+tests/test_blacklist.py::test_find_blacklisted_tenants PASSED            [ 23%]
+tests/test_blacklist.py::test_find_blacklisted_tenants_keeps_tenants_order PASSED [ 26%]
+tests/test_blacklist.py::test_empty_blacklist PASSED                     [ 29%]
+tests/test_blacklist.py::test_blacklist_entry_requires_reason PASSED     [ 32%]
+tests/test_blacklist.py::test_blacklist_file_entry_without_reason_is_rejected PASSED [ 35%]
+tests/test_blacklist_review.py::test_missing_blacklist_file_returns_empty_list PASSED [ 38%]
+tests/test_blacklist_review.py::test_manager_with_missing_blacklist_file PASSED [ 41%]
+tests/test_blacklist_review.py::test_duplicates_on_blacklist PASSED      [ 44%]
+tests/test_blacklist_review.py::test_normalize_name PASSED               [ 47%]
+tests/test_complex_integration.py::test_apartment_costs PASSED           [ 50%]
+tests/test_complex_integration.py::test_apartment_costs_with_optional_parameters PASSED [ 52%]
+tests/test_complex_integration.py::test_settlement_creation PASSED       [ 55%]
+tests/test_complex_integration.py::test_tenants_settlements_creation PASSED [ 58%]
+tests/test_functional.py::test_settlement_due_between_tanants_and_apartment PASSED [ 61%]
+tests/test_functional.py::test_debtors_calculation PASSED                [ 64%]
+tests/test_functional.py::test_tax_calculation PASSED                    [ 67%]
+tests/test_functional.py::test_deposits_calculation PASSED               [ 70%]
+tests/test_functional.py::test_annual_balance_calculation PASSED         [ 73%]
+tests/test_functional.py::test_apartment_has_any_bills PASSED            [ 76%]
+tests/test_integration.py::test_load_data PASSED                         [ 79%]
+tests/test_integration.py::test_tenants_in_manager PASSED                [ 82%]
+tests/test_integration.py::test_if_tenants_have_valid_apartment_keys PASSED [ 85%]
+tests/test_performance.py::test_search_for_apartment_large_dataset PASSED [ 88%]
+tests/test_unit.py::test_apartment_fields PASSED                         [ 91%]
+tests/test_unit.py::test_apartment_from_dict PASSED                      [ 94%]
+tests/test_unit.py::test_tenant_fields PASSED                            [ 97%]
+tests/test_unit.py::test_tenant_from_dict PASSED                         [100%]
+
+============================= 34 passed in 1.48s ==============================
